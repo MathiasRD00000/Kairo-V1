@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+.DS_Store
+npm-debug.log*
+*.log
+
+# Temporary local configuration copies
+_tmp.env.txt
+*.env.txt

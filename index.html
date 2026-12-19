@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090708">
+  <meta name="description" content="KAIRO, your private local AI assistant.">
+  <title>KAIRO | Personal Intelligence</title>
+  <link rel="stylesheet" href="/kairo.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="brand-copy"><strong>KAIRO</strong><small>PERSONAL INTELLIGENCE</small></div>
+      </div>
+
+      <button class="new-chat-button" id="newChatBtn" type="button">
+        <span class="plus-icon" aria-hidden="true">+</span><span>New conversation</span><kbd>⌘ K</kbd>
+      </button>
+
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="chat" type="button"><span class="nav-icon">◉</span><span>Assistant</span></button>
+        <button class="nav-item" data-view="memory" type="button"><span class="nav-icon">⌘</span><span>Memory</span><span class="nav-count" id="memoryCount">0</span></button>
+        <button class="nav-item" data-view="notes" type="button"><span class="nav-icon">▤</span><span>Notes</span></button>
+        <button class="nav-item" data-view="tasks" type="button"><span class="nav-icon">◷</span><span>Tasks</span><span class="nav-count" id="taskCount">0</span></button>
+      </nav>
+
+      <div class="conversation-heading"><span class="nav-caption">RECENT</span><button id="refreshConversations" class="icon-button small" type="button" aria-label="Refresh conversations" title="Refresh">↻</button></div>
+      <div class="conversation-list" id="conversationList" aria-label="Recent conversations"></div>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="settings" type="button"><span class="nav-icon">⚙</span><span>Settings</span></button>
+        <div class="local-card">
+          <span class="local-indicator" id="sidebarStatusDot"></span>
+          <div><strong id="sidebarStatusText">Checking local engine</strong><small id="sidebarModelText">Ollama · qwen3.5:4b</small></div>
+          <button id="refreshHealthBtn" class="icon-button small" type="button" aria-label="Check connection" title="Check connection">↻</button>
+        </div>
+        <div class="sidebar-footnote">PRIVATE BY DESIGN <span>·</span> RUNNING LOCALLY</div>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left"><button class="mobile-menu icon-button" id="mobileMenuBtn" type="button" aria-label="Toggle menu">☰</button><span class="breadcrumb">KAIRO <span>/</span> <strong id="currentViewLabel">ASSISTANT</strong></span></div>
+        <div class="topbar-right">
+          <div class="connection-pill" id="connectionPill"><span class="status-dot" id="connectionDot"></span><span id="connectionLabel">CONNECTING</span></div>
+          <button class="voice-output-toggle" id="voiceOutputBtn" type="button" aria-pressed="false"><span class="voice-icon">♫</span><span>Voice off</span></button>
+          <button class="avatar-button" id="aboutBtn" type="button" aria-label="About KAIRO" title="About KAIRO">K</button>
+        </div>
+      </header>
+
+      <section class="view-panel active" id="chatPanel" data-panel="chat">
+        <div class="chat-layout">
+          <div class="orb-stage" id="orbStage">
+            <div class="stage-eyebrow"><span class="eyebrow-line"></span> LOCAL INTELLIGENCE <span class="eyebrow-line"></span></div>
+            <div class="orb-wrap" id="orbWrap" data-state="idle">
+              <div class="orb-aura"></div>
+              <div class="orb-ring ring-one"></div>
+              <div class="orb-ring ring-two"></div>
+              <div class="orb" id="orb" data-state="idle" role="img" aria-label="KAIRO is idle">
+                <div class="orb-glass"></div>
+                <div class="orb-liquid liquid-one"></div>
+                <div class="orb-liquid liquid-two"></div>
+                <div class="orb-liquid liquid-three"></div>
+                <svg class="orb-lines" id="orbLines" viewBox="0 0 360 360" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="orbLineGradient" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#ffe3e7" stop-opacity=".12"></stop>
+                      <stop offset=".34" stop-color="#ff9aa8" stop-opacity=".72"></stop>
+                      <stop offset=".68" stop-color="#ff425f" stop-opacity=".46"></stop>
+                      <stop offset="1" stop-color="#ffd1d8" stop-opacity=".18"></stop>
+                    </linearGradient>
+                    <linearGradient id="orbLineHighlight" x1="0" y1="0" x2="0.9" y2="1">
+                      <stop offset="0" stop-color="#fff3f5" stop-opacity=".0"></stop>
+                      <stop offset=".48" stop-color="#ffdce1" stop-opacity=".82"></stop>
+                      <stop offset="1" stop-color="#ff657b" stop-opacity=".08"></stop>
+                    </linearGradient>
+                  </defs>
+                  <g class="orb-line-grid" fill="none" stroke="url(#orbLineGradient)" stroke-width="1.15" stroke-linecap="round">
+                    <path d="M180 12 C88 68 82 288 180 348"></path>
+                    <path d="M180 12 C128 74 128 286 180 348"></path>
+                    <path d="M180 12 C232 74 232 286 180 348"></path>
+                    <path d="M180 12 C272 68 278 288 180 348"></path>
+                    <path d="M12 112 C92 143 268 143 348 112"></path>
+                    <path d="M5 157 C95 181 265 181 355 157"></path>
+                    <path d="M7 205 C96 184 264 184 353 205"></path>
+                    <path d="M20 252 C104 226 256 226 340 252"></path>
+                    <path d="M44 76 C118 103 242 103 316 76" opacity=".42"></path>
+                    <path d="M44 284 C118 257 242 257 316 284" opacity=".42"></path>
+                  </g>
+                  <g class="orb-line-glints" fill="none" stroke="url(#orbLineHighlight)" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M180 22 C137 91 137 268 180 337"></path>
+                    <path d="M28 157 C105 178 255 178 332 157" opacity=".68"></path>
+                  </g>
+                </svg>
+                <div class="orb-highlight"></div>
+                <div class="orb-core"></div>
+                <div class="orb-grain"></div>
+              </div>
+              <div class="orb-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="orb-state-line"><span class="state-pulse"></span><span id="orbStateText">READY WHEN YOU ARE</span></div>
+            <h1 id="heroTitle">A little more <em>intelligence.</em></h1>
+            <p class="hero-subtitle" id="heroSubtitle">Your private assistant. Your space. Your pace.</p>
+          </div>
+
+          <section class="conversation-area" aria-label="Conversation">
+            <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions text">
+              <div class="welcome-hint" id="welcomeHint"><span class="hint-spark">✳</span><span>Ask a question, think something through, or give KAIRO a task.</span></div>
+            </div>
+          </section>
+
+          <div class="composer-wrap">
+            <div class="attachment-chip" id="attachmentChip" hidden><span id="attachmentName"></span><button id="removeAttachmentBtn" type="button" aria-label="Remove attachment">×</button></div>
+            <form class="composer" id="composerForm">
+              <button class="composer-tool" id="attachBtn" type="button" aria-label="Attach a text file" title="Attach a text file">＋</button>
+              <input id="fileInput" type="file" accept=".txt,.md,.json,.csv,.log" hidden>
+              <textarea id="userInput" rows="1" maxlength="8000" placeholder="Message KAIRO…" aria-label="Message KAIRO" autocomplete="off"></textarea>
+              <button class="composer-tool mic-button" id="micBtn" type="button" aria-label="Start voice input" title="Voice input">⌁</button>
+              <button class="send-button" id="sendBtn" type="submit" aria-label="Send message" title="Send message"><span>↑</span></button>
+              <button class="stop-button" id="stopBtn" type="button" hidden>Stop</button>
+            </form>
+            <div class="composer-meta"><span><kbd>Enter</kbd> to send <span class="meta-divider">·</span> <kbd>Shift + Enter</kbd> for a new line</span><span>YOUR DATA STAYS ON THIS DEVICE</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-panel content-view" id="memoryPanel" data-panel="memory" hidden>
+        <div class="page-heading"><div><div class="page-eyebrow">PERSONAL CONTEXT</div><h1>Memory <span>that matters.</span></h1><p>Save useful details KAIRO can use in future conversations. You stay in control.</p></div><div class="heading-symbol">⌘</div></div>
+        <form class="entry-form" id="memoryForm"><label for="memoryInput">NEW MEMORY</label><div class="entry-row"><input id="memoryInput" maxlength="1000" placeholder="e.g. I prefer concise explanations…" required><button class="primary-action" type="submit">Save memory <span>↗</span></button></div></form>
+        <div class="section-toolbar"><div><h2>Saved memories</h2><p id="memorySummary">0 saved details</p></div></div>
+        <div class="item-list" id="memoryList"><div class="empty-state">No memories yet. Add something KAIRO should remember.</div></div>
+      </section>
+
+      <section class="view-panel content-view" id="notesPanel" data-panel="notes" hidden>
+        <div class="page-heading"><div><div class="page-eyebrow">YOUR WORKSPACE</div><h1>Notes <span>and ideas.</span></h1><p>A quiet place to keep thoughts, plans and useful snippets.</p></div><div class="heading-symbol">▤</div></div>
+        <form class="editor-card" id="noteForm"><div class="editor-heading"><label for="noteTitle">NEW NOTE</label><span id="noteModeLabel">LOCAL DRAFT</span></div><input id="noteTitle" class="note-title-input" maxlength="100" placeholder="Untitled note"><textarea id="noteContent" rows="5" maxlength="10000" placeholder="Start writing…" required></textarea><div class="editor-footer"><span>Saved on this device</span><button class="primary-action" type="submit" id="saveNoteBtn">Save note <span>↗</span></button></div></form>
+        <div class="section-toolbar"><div><h2>All notes</h2><p id="notesSummary">0 notes</p></div></div>
+        <div class="note-grid" id="notesList"><div class="empty-state">Your saved notes will appear here.</div></div>
+      </section>
+
+      <section class="view-panel content-view" id="tasksPanel" data-panel="tasks" hidden>
+        <div class="page-heading"><div><div class="page-eyebrow">PERSONAL EXECUTION</div><h1>Make it <span>happen.</span></h1><p>Keep the next useful step visible. No fake productivity metrics.</p></div><div class="heading-symbol">◷</div></div>
+        <form class="entry-form" id="taskForm"><label for="taskInput">ADD A TASK</label><div class="entry-row"><input id="taskInput" maxlength="180" placeholder="What needs doing?" required><button class="primary-action" type="submit">Add task <span>↗</span></button></div></form>
+        <div class="section-toolbar"><div><h2>Your tasks</h2><p id="tasksSummary">0 open tasks</p></div><button class="text-action" id="clearCompletedBtn" type="button">Clear completed</button></div>
+        <div class="item-list task-list" id="tasksList"><div class="empty-state">Nothing on the list. Enjoy the rare moment.</div></div>
+      </section>
+
+      <section class="view-panel content-view" id="settingsPanel" data-panel="settings" hidden>
+        <div class="page-heading"><div><div class="page-eyebrow">PREFERENCES</div><h1>Make KAIRO <span>yours.</span></h1><p>Control the local engine, voice and how the interface behaves.</p></div><div class="heading-symbol">⚙</div></div>
+        <div class="settings-grid">
+          <article class="settings-card"><div class="settings-card-head"><div><h2>Local AI engine</h2><p>All model responses run through your Ollama instance.</p></div><span class="settings-icon">◉</span></div><div class="setting-line"><span>Endpoint</span><strong id="settingsEndpoint">http://localhost:11434/v1</strong></div><div class="setting-line"><span>Model</span><strong id="settingsModel">qwen3.5:4b</strong></div><div class="setting-line"><span>Connection</span><strong id="settingsConnection">Checking…</strong></div><button class="secondary-action" id="settingsHealthBtn" type="button">Test connection ↻</button></article>
+          <article class="settings-card"><div class="settings-card-head"><div><h2>Voice</h2><p>Browser speech tools. Your microphone is only used after you press the button.</p></div><span class="settings-icon">♫</span></div><div class="setting-line"><span>Speech output</span><button class="switch" id="voiceSwitch" type="button" role="switch" aria-checked="false" aria-label="Toggle speech output"><span></span></button></div><div class="setting-line"><span>Speech voice</span><select id="voiceSelect" aria-label="Speech voice"><option value="">System default</option></select></div><button class="secondary-action" id="testVoiceBtn" type="button">Test voice ↗</button></article>
+          <article class="settings-card"><div class="settings-card-head"><div><h2>Interface</h2><p>Keep the experience comfortable and responsive.</p></div><span class="settings-icon">◈</span></div><div class="setting-line"><span>Reduce motion</span><button class="switch" id="motionSwitch" type="button" role="switch" aria-checked="false" aria-label="Toggle reduced motion"><span></span></button></div><div class="setting-line"><span>Theme</span><strong>Crimson / Obsidian</strong></div></article>
+          <article class="settings-card"><div class="settings-card-head"><div><h2>Privacy</h2><p>Conversations, memories, notes and tasks are stored locally.</p></div><span class="settings-icon">◇</span></div><div class="privacy-note"><span class="privacy-dot"></span><span>KAIRO is configured for a local Ollama endpoint. No cloud AI provider is used.</span></div></article>
+        </div>
+      </section>
+
+      <footer class="main-footer"><span>KAIRO <b>V</b></span><span>LOCAL FIRST · PRIVATE BY DESIGN</span><span id="footerModel">OLLAMA / QWEN3.5:4B</span></footer>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <dialog class="about-dialog" id="aboutDialog"><div class="about-mark">K</div><h2>KAIRO</h2><p>A personal intelligence layer, running on your machine.</p><div class="about-meta"><span>VERSION</span><strong>V · LOCAL BUILD</strong></div><button class="secondary-action" id="closeAboutBtn" type="button">Close</button></dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
